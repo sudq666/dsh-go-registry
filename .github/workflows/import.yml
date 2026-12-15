@@ -1,0 +1,49 @@
+name: import-plugin
+
+on:
+  push:
+    paths:
+      - 'import/**'
+      - '.github/workflows/import.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下载并校验
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < import/source.txt)
+          SHA=$(tr -d '\r\n' < import/sha256.txt)
+          curl -fsSL "$URL" -o /tmp/pkg.tgz
+          echo "$SHA  /tmp/pkg.tgz" | sha256sum -c -
+
+      - name: 落盘并生成 packument
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/unpack && mkdir -p /tmp/unpack
+          tar -xzf /tmp/pkg.tgz -C /tmp/unpack
+          NAME=$(node -p "require('/tmp/unpack/package/package.json').name")
+          VER=$(node -p "require('/tmp/unpack/package/package.json').version")
+          mkdir -p "registry/v/$VER"
+          cp /tmp/pkg.tgz "registry/v/$VER/$NAME-$VER.tgz"
+          node tools/make-packument.mjs "$NAME" "$VER" "registry/v/$VER/$NAME-$VER.tgz" /tmp/unpack/package/package.json
+
+      - name: 提交
+        run: |
+          set -euo pipefail
+          git config user.name 'dsh-go-registry-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add -A registry
+          if git diff --cached --quiet; then
+            echo 'registry 无变化'
+            exit 0
+          fi
+          git commit -m 'registry: publish [skip ci]'
+          git push
