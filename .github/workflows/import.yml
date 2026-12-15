@@ -26,7 +26,7 @@ jobs:
           ls -l /tmp/pkg.tgz
           echo "$SHA  /tmp/pkg.tgz" | sha256sum -c -
 
-      - name: 落盘并生成 packument
+      - name: 落盘、同步源码目录、生成 packument
         run: |
           set -euo pipefail
           rm -rf /tmp/unpack && mkdir -p /tmp/unpack
@@ -35,6 +35,8 @@ jobs:
           VER=$(node -p "require('/tmp/unpack/package/package.json').version")
           mkdir -p "registry/v/$VER"
           cp /tmp/pkg.tgz "registry/v/$VER/$NAME-$VER.tgz"
+          rm -rf plugin && mkdir -p plugin
+          cp -R /tmp/unpack/package/. plugin/
           node tools/make-packument.mjs "$NAME" "$VER" "registry/v/$VER/$NAME-$VER.tgz" /tmp/unpack/package/package.json
 
       - name: 提交
@@ -42,10 +44,10 @@ jobs:
           set -euo pipefail
           git config user.name 'dsh-go-registry-bot'
           git config user.email 'bot@users.noreply.github.com'
-          git add -A registry
+          git add -A registry plugin
           if git diff --cached --quiet; then
-            echo 'registry 无变化'
+            echo '无变化'
             exit 0
           fi
-          git commit -m 'registry: publish [skip ci]'
+          git commit -m 'registry: publish + 同步 plugin/ 源码 [skip ci]'
           git push
