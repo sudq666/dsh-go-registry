@@ -1,0 +1,86 @@
+{
+  "name": "local-workbuddy-native",
+  "dist-tags": {
+    "latest": "0.3.0"
+  },
+  "versions": {
+    "0.3.0": {
+      "name": "local-workbuddy-native",
+      "version": "0.3.0",
+      "type": "module",
+      "main": "lib/index.js",
+      "engines": {
+        "dsh": ">=0.3.0-alpha.1 <0.4.0-0"
+      },
+      "dsh": {
+        "bundle": {
+          "patch": "./cordis.patch.yml"
+        }
+      },
+      "dshGo": {
+        "v": 1,
+        "title": {
+          "zh": "WorkBuddy",
+          "en": "WorkBuddy"
+        },
+        "icon": "coin",
+        "contributes": {
+          "panels": [
+            {
+              "id": "wb-cn",
+              "title": {
+                "zh": "WorkBuddy 国内版",
+                "en": "WB China"
+              },
+              "icon": "coin",
+              "placement": [
+                "session.tab",
+                "chat.panel",
+                "features"
+              ],
+              "presentation": "sheet"
+            },
+            {
+              "id": "wb-global",
+              "title": {
+                "zh": "WorkBuddy 国际版",
+                "en": "WB Global"
+              },
+              "icon": "coin",
+              "placement": [
+                "session.tab",
+                "chat.panel",
+                "features"
+              ],
+              "presentation": "sheet"
+            },
+            {
+              "id": "wb-settings",
+              "title": {
+                "zh": "WorkBuddy 设置",
+                "en": "WB settings"
+              },
+              "icon": "settings",
+              "placement": [
+                "features"
+              ],
+              "presentation": "sheet"
+            }
+          ]
+        }
+      },
+      "description": "WorkBuddy 原生面板：国内版 / 国际版各自独立的积分、签到、成长奖励、账号池与登录续期。纯 JS，无子进程，无 npm 依赖。",
+      "license": "MIT",
+      "files": [
+        "lib",
+        "cordis.patch.yml",
+        "README.md"
+      ],
+      "dist": {
+        "tarball": "https://raw.githubusercontent.com/sudq666/dsh-go-registry/main/registry/v/0.3.0/local-workbuddy-native-0.3.0.tgz",
+        "integrity": "sha512-k0FCfhy63pZq6hZz46EXbnFHM5ecgre5oX7U8QLoBPTU4JwtORBTLH8IEAjXG0o99mgUkZJJ3qBQTdvF6cFJgA==",
+        "shasum": "56ca02792dcec28ea151f7ba7543368202dd3796"
+      }
+    }
+  }
+}
