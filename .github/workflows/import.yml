@@ -16,12 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 下载并校验
+      - name: 拼回 tgz 并校验
         run: |
           set -euo pipefail
-          URL=$(tr -d '\r\n' < import/source.txt)
           SHA=$(tr -d '\r\n' < import/sha256.txt)
-          curl -fsSL "$URL" -o /tmp/pkg.tgz
+          cat import/parts/part01.b64 import/parts/part02.b64 import/parts/part03.b64 \
+              import/parts/part04a.b64 import/parts/part04b.b64 \
+            | tr -d '\r\n' | base64 -d > /tmp/pkg.tgz
+          ls -l /tmp/pkg.tgz
           echo "$SHA  /tmp/pkg.tgz" | sha256sum -c -
 
       - name: 落盘并生成 packument
