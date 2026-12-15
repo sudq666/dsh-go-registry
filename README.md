@@ -8,11 +8,21 @@ iOS dsh-go 的插件分发源。静态 npm 兼容 registry，包体走 `raw.gith
 https://raw.githubusercontent.com/sudq666/dsh-go-registry/main/registry
 ```
 
+国内网络访问 raw 不通时，可换成 jsDelivr 镜像的同一个目录：
+
+```
+https://cdn.jsdelivr.net/gh/sudq666/dsh-go-registry@main/registry
+```
+
+（镜像只影响 packument 的读取；`dist.tarball` 仍指 raw。若手机拉 tarball 也被墙，把 packument 里的 `dist.tarball` 改成 `https://cdn.jsdelivr.net/gh/sudq666/dsh-go-registry@main/registry/v/<版本>/<包名>-<版本>.tgz` 即可。）
+
 ## 已有包
 
 | 包名 | 最新版 | 说明 |
 | --- | --- | --- |
 | `local-workbuddy-native` | 0.3.0 | WorkBuddy 原生面板：国内版 / 国际版 / 设置，纯 JS，零依赖，不起子进程 |
+
+发布时已核对：`dist.integrity`（sha512）与 `dist.shasum`（sha1）和本机 tgz 一致，解包后的 `lib/index.js` 与本机逐字节相同（sha256 `2ca1b8c5…2946`）。
 
 ## 结构
 
@@ -20,13 +30,17 @@ https://raw.githubusercontent.com/sudq666/dsh-go-registry/main/registry
 registry/
   <包名>                 # npm packument（dist-tags + versions + dist.tarball/integrity/shasum）
   v/<版本>/<包名>-<版本>.tgz
+import/
+  sha256.txt             # 期望的 tgz 哈希
+  parts/*.b64            # tgz 的 base64 分卷（字面安全，GitHub 只收文本）
+tools/make-packument.mjs # 生成 packument
 ```
 
 ## 发新版
 
-1. 把新 `.tgz` 传到一个匿名可下的 HTTPS 直链（无 query 无 fragment）。
-2. 改 `import/source.txt`（直链）与 `import/sha256.txt`（`sha256sum` 的 hex）。
-3. push 到 `main`，`.github/workflows/import.yml` 会校验哈希、解包读 `package.json`、放到 `registry/v/<版本>/` 并重生 packument，然后自动 commit。
+1. 本地 `npm pack` 出新 tgz，取 `sha256`，转 base64 后分卷（每卷 ≤ 6400 字符）。
+2. 覆盖 `import/parts/p*`，改 `import/sha256.txt`。
+3. push 到 `main`（或手动 dispatch `import-plugin`）：工作流拼回 tgz → 校 sha256 → 解包读 `package.json` → 放入 `registry/v/<版本>/` → 重生 packument → 自动 commit。
 4. 手机端按包名 + 新版本号安装。
 
-`import.yml` 只认 `import/**` 和工作流自身的 push，自动 commit 带 `[skip ci]`，不会自己触发自己。
+早期版本试过让工作流直接 `curl` 外部直链，但 GitHub runner 拉不到国内 CDN，改成“字节先进仓库、不再依赖外部下载”。
