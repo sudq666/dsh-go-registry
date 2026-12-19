@@ -1,7 +1,7 @@
 {
   "name": "dsh-parallax-fixed",
   "dist-tags": {
-    "latest": "0.1.3"
+    "latest": "0.1.4"
   },
   "versions": {
     "0.1.1": {
@@ -191,6 +191,69 @@
         "tarball": "https://raw.githubusercontent.com/sudq666/dsh-go-registry/main/registry/v/0.1.3/dsh-parallax-fixed-0.1.3.tgz",
         "integrity": "sha512-zIF430xSkaMbiEcDKCeh3WI0wQE6FK/QeUvRknks0XyfbWn2wdwNUnafEIXL6AqtpMVF0ZuVGcJ8c23ic8r2lw==",
         "shasum": "c5640fba3520714d3b272d01ddbcc1059f131f16"
+      }
+    },
+    "0.1.4": {
+      "name": "dsh-parallax-fixed",
+      "version": "0.1.4",
+      "description": "Conversations in DeepSeek Harness (dsh) that talk to each other: send, ask and reply with receipts, delegate with approval, read a bounded peer summary.",
+      "license": "MIT",
+      "author": "NakliTechie",
+      "homepage": "https://github.com/NakliTechie/parallax#readme",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/NakliTechie/parallax.git"
+      },
+      "bugs": {
+        "url": "https://github.com/NakliTechie/parallax/issues"
+      },
+      "type": "module",
+      "main": "src/dsh.js",
+      "exports": {
+        ".": "./src/dsh.js",
+        "./core": "./src/core.js",
+        "./manifest": "./src/manifest.js",
+        "./locale/*": "./locale/*",
+        "./package.json": "./package.json"
+      },
+      "files": [
+        "src",
+        "locale",
+        "cordis.patch.yml",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+      ],
+      "keywords": [
+        "dsh",
+        "dsh-plugin",
+        "deepseek-harness",
+        "agents",
+        "multi-agent",
+        "messaging",
+        "delegation"
+      ],
+      "engines": {
+        "node": ">=20"
+      },
+      "dsh": {
+        "bundle": {
+          "patch": "./cordis.patch.yml"
+        }
+      },
+      "peerDependencies": {},
+      "dshGo": {
+        "v": 1,
+        "title": {
+          "zh": "会话互通 Parallax",
+          "en": "Parallax Peers"
+        },
+        "icon": "link"
+      },
+      "dist": {
+        "tarball": "https://raw.githubusercontent.com/sudq666/dsh-go-registry/main/registry/v/0.1.4/dsh-parallax-fixed-0.1.4.tgz",
+        "integrity": "sha512-yKHL0M8A0VZ8sijue3+xJcuBUVw94n09DZW/nY6zi1Bx7aamU9xK423GaMMtTe6YSLt2gF245r2dkygiNHW8hw==",
+        "shasum": "2a0b1e8c9ec1a49f6c1234a308dd23fc452531f2"
       }
     }
   }
