@@ -44,7 +44,6 @@
                                                     "messaging",
                                                     "delegation"
                                                 ],
-                                   "scripts":  null,
                                    "engines":  {
                                                    "node":  "\u003e=20"
                                                },
@@ -53,14 +52,13 @@
                                                               "patch":  "./cordis.patch.yml"
                                                           }
                                            },
-                                   "peerDependencies":  null,
                                    "dshGo":  {
                                                  "v":  1,
                                                  "title":  {
                                                                "zh":  "会话互通 Parallax",
                                                                "en":  "Parallax Peers"
                                                            },
-                                                 "icon":  "link"
+                                                 "icon":  "coin"
                                              },
                                    "dist":  {
                                                 "tarball":  "https://raw.githubusercontent.com/sudq666/dsh-go-registry/main/registry/v/0.1.1/dsh-parallax-fixed-0.1.1.tgz",
