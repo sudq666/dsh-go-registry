@@ -1,70 +1,134 @@
 {
-    "name":  "dsh-parallax-fixed",
-    "dist-tags":  {
-                      "latest":  "0.1.1"
-                  },
-    "versions":  {
-                     "0.1.1":  {
-                                   "name":  "dsh-parallax-fixed",
-                                   "version":  "0.1.1",
-                                   "description":  "Conversations in DeepSeek Harness (dsh) that talk to each other: send, ask and reply with receipts, delegate with approval, read a bounded peer summary.",
-                                   "license":  "MIT",
-                                   "author":  "NakliTechie",
-                                   "homepage":  "https://github.com/NakliTechie/parallax#readme",
-                                   "repository":  {
-                                                      "type":  "git",
-                                                      "url":  "git+https://github.com/NakliTechie/parallax.git"
-                                                  },
-                                   "bugs":  {
-                                                "url":  "https://github.com/NakliTechie/parallax/issues"
-                                            },
-                                   "type":  "module",
-                                   "main":  "src/dsh.js",
-                                   "exports":  {
-                                                   ".":  "./src/dsh.js",
-                                                   "./core":  "./src/core.js",
-                                                   "./manifest":  "./src/manifest.js",
-                                                   "./locale/*":  "./locale/*",
-                                                   "./package.json":  "./package.json"
-                                               },
-                                   "files":  [
-                                                 "src",
-                                                 "locale",
-                                                 "cordis.patch.yml",
-                                                 "README.md",
-                                                 "CHANGELOG.md",
-                                                 "LICENSE"
-                                             ],
-                                   "keywords":  [
-                                                    "dsh",
-                                                    "dsh-plugin",
-                                                    "deepseek-harness",
-                                                    "agents",
-                                                    "multi-agent",
-                                                    "messaging",
-                                                    "delegation"
-                                                ],
-                                   "engines":  {
-                                                   "node":  "\u003e=20"
-                                               },
-                                   "dsh":  {
-                                               "bundle":  {
-                                                              "patch":  "./cordis.patch.yml"
-                                                          }
-                                           },
-                                   "dshGo":  {
-                                                 "v":  1,
-                                                 "title":  {
-                                                               "zh":  "会话互通 Parallax",
-                                                               "en":  "Parallax Peers"
-                                                           },
-                                                 "icon":  "coin"
-                                             },
-                                   "dist":  {
-                                                "tarball":  "https://raw.githubusercontent.com/sudq666/dsh-go-registry/main/registry/v/0.1.1/dsh-parallax-fixed-0.1.1.tgz",
-                                                "integrity":  "sha512-iFh3EoGxzW9PxkT5viHpiLEsOK6q01bb6H1AVGx8RivKnVP8RDDwpP9GScwxh+JH7AlwHJfsA26pkt3CD8Mg5w==",
-                                                "shasum":  "508d18e72cbb14076845e3ec9817f590c6a0eaad"
-                                            }
-                               }
-                 }
+  "name": "dsh-parallax-fixed",
+  "dist-tags": {
+    "latest": "0.1.2"
+  },
+  "versions": {
+    "0.1.1": {
+      "name": "dsh-parallax-fixed",
+      "version": "0.1.1",
+      "description": "Conversations in DeepSeek Harness (dsh) that talk to each other: send, ask and reply with receipts, delegate with approval, read a bounded peer summary.",
+      "license": "MIT",
+      "author": "NakliTechie",
+      "homepage": "https://github.com/NakliTechie/parallax#readme",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/NakliTechie/parallax.git"
+      },
+      "bugs": {
+        "url": "https://github.com/NakliTechie/parallax/issues"
+      },
+      "type": "module",
+      "main": "src/dsh.js",
+      "exports": {
+        ".": "./src/dsh.js",
+        "./core": "./src/core.js",
+        "./manifest": "./src/manifest.js",
+        "./locale/*": "./locale/*",
+        "./package.json": "./package.json"
+      },
+      "files": [
+        "src",
+        "locale",
+        "cordis.patch.yml",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+      ],
+      "keywords": [
+        "dsh",
+        "dsh-plugin",
+        "deepseek-harness",
+        "agents",
+        "multi-agent",
+        "messaging",
+        "delegation"
+      ],
+      "engines": {
+        "node": ">=20"
+      },
+      "dsh": {
+        "bundle": {
+          "patch": "./cordis.patch.yml"
+        }
+      },
+      "peerDependencies": null,
+      "dshGo": {
+        "v": 1,
+        "title": {
+          "zh": "会话互通 Parallax",
+          "en": "Parallax Peers"
+        },
+        "icon": "link"
+      },
+      "dist": {
+        "tarball": "https://raw.githubusercontent.com/sudq666/dsh-go-registry/main/registry/v/0.1.1/dsh-parallax-fixed-0.1.1.tgz",
+        "integrity": "sha512-iFh3EoGxzW9PxkT5viHpiLEsOK6q01bb6H1AVGx8RivKnVP8RDDwpP9GScwxh+JH7AlwHJfsA26pkt3CD8Mg5w==",
+        "shasum": "508d18e72cbb14076845e3ec9817f590c6a0eaad"
+      }
+    },
+    "0.1.2": {
+      "name": "dsh-parallax-fixed",
+      "version": "0.1.2",
+      "description": "Conversations in DeepSeek Harness (dsh) that talk to each other: send, ask and reply with receipts, delegate with approval, read a bounded peer summary.",
+      "license": "MIT",
+      "author": "NakliTechie",
+      "homepage": "https://github.com/NakliTechie/parallax#readme",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/NakliTechie/parallax.git"
+      },
+      "bugs": {
+        "url": "https://github.com/NakliTechie/parallax/issues"
+      },
+      "type": "module",
+      "main": "src/dsh.js",
+      "exports": {
+        ".": "./src/dsh.js",
+        "./core": "./src/core.js",
+        "./manifest": "./src/manifest.js",
+        "./locale/*": "./locale/*",
+        "./package.json": "./package.json"
+      },
+      "files": [
+        "src",
+        "locale",
+        "cordis.patch.yml",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+      ],
+      "keywords": [
+        "dsh",
+        "dsh-plugin",
+        "deepseek-harness",
+        "agents",
+        "multi-agent",
+        "messaging",
+        "delegation"
+      ],
+      "engines": {
+        "node": ">=20"
+      },
+      "dsh": {
+        "bundle": {
+          "patch": "./cordis.patch.yml"
+        }
+      },
+      "peerDependencies": null,
+      "dshGo": {
+        "v": 1,
+        "title": {
+          "zh": "会话互通 Parallax",
+          "en": "Parallax Peers"
+        },
+        "icon": "link"
+      },
+      "dist": {
+        "tarball": "https://raw.githubusercontent.com/sudq666/dsh-go-registry/main/registry/v/0.1.2/dsh-parallax-fixed-0.1.2.tgz",
+        "integrity": "sha512-aJtSPJ/4DAQMnB394XOZk0lahtdfvLTzSQBAPOyXAeXNcIJB5bfDDdWgNMJP44jPtQO0P6pQ9VV7JY/jv8WTZQ==",
+        "shasum": "e7bef964cee4bc9114abe970d5339bb1a990ace4"
+      }
+    }
+  }
 }
